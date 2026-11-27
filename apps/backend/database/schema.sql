@@ -11,7 +11,7 @@ CREATE TABLE tasks (
 ALTER TABLE tasks ENABLE ROW LEVEL SECURITY;
 
 -- Concedendo permissões aos usuários autenticados
-GRANT SELECT, INSERT, UPDATE
+GRANT SELECT, INSERT, UPDATE, DELETE
 ON tasks TO authenticated;
 
 -- Define as políticas para listar, criar, atualizar
@@ -35,3 +35,8 @@ TO authenticated
 USING (true)
 WITH CHECK (true);
 
+CREATE POLICY "Deletar tarefas"
+ON tasks
+FOR DELETE
+TO authenticated
+USING (completed = true);
