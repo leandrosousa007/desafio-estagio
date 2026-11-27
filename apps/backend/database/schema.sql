@@ -32,5 +32,6 @@ CREATE POLICY "Atualizar tarefas"
 ON tasks
 FOR UPDATE
 TO authenticated
+USING (true)
 WITH CHECK (true);
 
