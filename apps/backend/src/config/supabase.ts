@@ -2,10 +2,29 @@ import 'dotenv/config';
 import { createClient } from '@supabase/supabase-js';
 
 const supabaseUrl = process.env.SUPABASE_URL as string;
-const supabaseKey = process.env.SUPABASE_KEY as string;
+const supabaseKey = process.env.SUPABASE_PUBLISHABLE_KEY as string;
 
 if (!supabaseUrl || !supabaseKey) {
   throw new Error('Variáveis de ambiente não configuradas');
 }
 
 export const supabase = createClient(supabaseUrl, supabaseKey);
+
+
+export async function authenticate() {
+    const email = process.env.SUPABASE_EMAIL;
+    const password = process.env.SUPABASE_PASSWORD;
+
+    if (!email || !password) {
+        throw new Error('Credenciais não configuradas.');
+    }
+
+    const { error } = await supabase.auth.signInWithPassword({
+        email,
+        password
+    });
+
+    if (error) {
+        throw new Error(`Erro na autenticação: ${error.message}`);
+    }
+}
