@@ -1,5 +1,5 @@
 import { supabase } from '../config/supabase'; 
-import type {Task} from '../types/task.types';
+import type {Task} from '../types/task';
 
 //Cadastra uma nova tarefa no banco de dados
 export async function createTask(title: string): Promise<Task> {
