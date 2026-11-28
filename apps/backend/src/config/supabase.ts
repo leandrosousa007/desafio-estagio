@@ -1,5 +1,6 @@
 import 'dotenv/config';
 import { createClient } from '@supabase/supabase-js';
+import { Database } from './types/supabase';
 
 const supabaseUrl = process.env.SUPABASE_URL as string;
 const supabaseKey = process.env.SUPABASE_PUBLISHABLE_KEY as string;
@@ -10,7 +11,7 @@ if (!supabaseUrl || !supabaseKey) {
 }
 
 // Cria uma instância do cliente Supabase
-export const supabase = createClient(supabaseUrl, supabaseKey);
+export const supabase = createClient<Database>(supabaseUrl, supabaseKey);
 
 
 // Função para autenticar o usuário

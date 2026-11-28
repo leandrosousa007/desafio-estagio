@@ -1,6 +1,3 @@
-export interface Task {
-    id: string;
-    title: string;
-    completed: boolean;
-    created_at: string;
-}
+import type { Tables } from '/database';
+
+export type Task = Tables<'tasks'>;
