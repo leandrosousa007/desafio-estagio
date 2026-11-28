@@ -26,7 +26,8 @@ export async function createTask(title: string): Promise<Task> {
 export async function listTasks(): Promise<Task[]> {
     const { data, error } = await supabase
         .from('tasks')
-        .select('*');
+        .select('*')
+        .order('created_at', { ascending: true });
 
     if (error) {
         throw new Error(`Erro ao listar as tarefas: ${error.message}`);
@@ -48,10 +49,14 @@ export async function completeTask(id: string): Promise<Task> {
         .update({completed: true})
         .eq('id', taskId)
         .select()
-        .single();
+        .maybeSingle();
 
     if (error) {
         throw new Error(`Erro ao completar a tarefa: ${error.message}`);
+    }
+
+    if (!data) {
+        throw new Error('Tarefa não encontrada.');
     }
 
     return data;
@@ -98,7 +103,11 @@ export async function deleteTask(id: string): Promise<Task> {
         .eq('id', task.id)
         .eq('completed', true)
         .select()
-        .single();
+        .maybeSingle();
+        
+    if (!data) {
+        throw new Error('Tarefa não encontrada.');
+    }
 
     if (error) {
         throw new Error(`Erro ao excluir a tarefa: ${error.message}`);
