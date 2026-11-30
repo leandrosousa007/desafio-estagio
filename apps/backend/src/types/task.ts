@@ -1,3 +1,3 @@
-import type { Tables } from '/database';
+import type { Tables } from './database';
 
 export type Task = Tables<'tasks'>;

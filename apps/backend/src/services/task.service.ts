@@ -105,12 +105,12 @@ export async function deleteTask(id: string): Promise<Task> {
         .select()
         .maybeSingle();
         
-    if (!data) {
-        throw new Error('Tarefa não encontrada.');
-    }
-
     if (error) {
         throw new Error(`Erro ao excluir a tarefa: ${error.message}`);
+    }
+
+    if (!data) {
+        throw new Error('Tarefa não encontrada.');
     }
 
     return data;
