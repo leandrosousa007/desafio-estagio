@@ -1,11 +1,11 @@
 # Desafio Técnico — Gerenciamento de Tarefas
 
-Sistema de Gerenciamento de Tarefas, desenvolvida como desafio técnico para uma vaga de estágio. Os dados ficam no **Supabase** (PostgreSQL), protegidos por **Row Level Security (RLS)**.
+Sistema de Gerenciamento de Tarefas, desenvolvido como desafio técnico para uma vaga de estágio. Os dados ficam no **Supabase** (PostgreSQL), protegidos por **Row Level Security (RLS)**.
 
 ## Funcionalidades
 
 - **Criar tarefa**: cadastra uma tarefa com título; ela começa como não concluída.
-- **Listar tarefas**: mostra as tarefas, das mais recentes para as mais antigas.
+- **Listar tarefas**: mostra as tarefas, das mais antigas para as mais recentes.
 - **Concluir tarefa**: marca uma tarefa como concluída.
 - **Consultar por ID**: busca uma tarefa específica.
 - **Excluir tarefa**: remove uma tarefa, **somente se ela estiver concluída**.
@@ -20,7 +20,7 @@ Sistema de Gerenciamento de Tarefas, desenvolvida como desafio técnico para uma
 
 ## Pré-requisitos
 
-- Node.js 20 ou superior
+- Node.js 22.12 ou superior
 - npm
 - Git
 - Uma conta gratuita no [Supabase](https://supabase.com)
@@ -35,21 +35,21 @@ desafio-estagio/
 │       ├── 20261128204625_create_tasks.sql
 │       └── 20261128205525_ajusta_tasks.sql
 └── apps/
-    ├── backend/
-    │   ├── .env.example          # modelo das variáveis de ambiente
-    │   └── src/
-    │       ├── index.ts          # menu interativo no terminal
-    │       ├── config/
-    │       │   └── supabase.ts   # cliente Supabase e autenticação
-    │       ├── services/
-    │       │   └── task.service.ts  # operações com a tabela tasks
-    │       └── types/
-    │           ├── database.ts   # tipos gerados pelo Supabase CLI
-    │           └── task.ts       # tipo Task
-    └── frontend/                 # reservada para uma futura interface
+    └── backend/
+        ├── .env.example          # modelo das variáveis de ambiente
+        └── src/
+            ├── index.ts          # menu interativo no terminal
+            ├── config/
+            │   └── supabase.ts   # cliente Supabase e autenticação
+            ├── services/
+            │   └── task.service.ts  # operações com a tabela tasks
+            └── types/
+                ├── database.ts   # tipos gerados pelo Supabase CLI
+                └── task.ts       # tipo Task
 ```
 
 > Os comandos `npx supabase ...` são executados na **raiz** do projeto.
+>
 > Os comandos `npm ...` são executados em **`apps/backend`**.
 
 ## Configuração
@@ -59,7 +59,10 @@ desafio-estagio/
 ```bash
 git clone https://github.com/leandrosousa007/desafio-estagio.git
 cd desafio-estagio
+git checkout feature/task-management
 ```
+
+> O código está na branch `feature/task-management` enquanto a Pull Request não é mesclada.
 
 ### 2. Criar o projeto no Supabase
 
@@ -169,7 +172,7 @@ A aplicação usa a Publishable Key, que é pública por natureza: qualquer pess
 
 ### Como foi configurado
 
-- O papel `anon` (visitante sem login) **não recebe permissão nenhuma**. Sem login, a API responde `permission denied`.
+- O papel `anon` (visitante sem login) **não tem nenhuma política**. Com o RLS ativo, ele não consegue ler nem alterar nenhuma tarefa.
 - O papel `authenticated` (usuário logado) recebe `SELECT`, `INSERT`, `UPDATE` e `DELETE`, limitados pelas políticas:
 
 | Operação | Política | Regra |
